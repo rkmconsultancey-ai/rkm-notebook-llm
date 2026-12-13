@@ -44,3 +44,15 @@
 - **Author:** Richard Muhoro (`rkmconsultancey-ai`)
 - **Organization:** RKM CONSULTANCE — Nairobi, Kenya
 - **License:** [MIT License](LICENSE)
+
+## Changelog
+
+### v1.1.0 (2026-12-13)
+- Added built-in 100% offline `local/extractive` synthesis engine with zero extra RAM or disk footprint.
+- Added automatic fallback from cloud/Ollama models to offline extractive synthesis.
+- Registered `PRJ-028` across `projects_meta.json` and VaultStore (`collection-store`).
+
+### v1.0.0 (2026-12-13)
+- Initialized `RKMNotebook LLM` (`PRJ-028`) with FastAPI backend, SQLite chunk store, and Nord UI.
+- Added native `.odp` XML archive extraction alongside `.pdf`, `.csv`, `.json`, and `.md` ingestion.
+- Added Kshs budget ledger (`Kshs 150,000` across 3 delivery phases), technical blueprint, and marked document audit specifications.
