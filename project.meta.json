@@ -1,0 +1,38 @@
+{
+  "project_id": "PRJ-028",
+  "slug": "rkm-notebook-llm",
+  "name": "RKMNotebook LLM",
+  "category": "apps",
+  "author": {
+    "name": "Richard Muhoro",
+    "organization": "RKM CONSULTANCE",
+    "github": "rkmconsultancey-ai",
+    "email": "rkmconsultancey@gmail.com",
+    "location": "Nairobi, Kenya"
+  },
+  "license": "MIT",
+  "version": "0.1.0",
+  "status": "In Progress",
+  "overview": {
+    "about": "Local-first Retrieval-Augmented Generation (RAG) notebook workspace.",
+    "purpose": "Synthesize local project files, financial ledgers, and marked documents into cited answers.",
+    "problem_solved": "Eliminates cloud privacy risks and scattered project context across local directories.",
+    "competitive_edge": "Runs 100% offline on Linux, natively parses RKM Kshs budgets and .odp marked audits, and requires zero subscription fees."
+  },
+  "budget": {
+    "currency": "Kshs",
+    "allocated": 150000,
+    "spent": 0,
+    "variance": 150000,
+    "phases": [
+      { "phase": "Phase 1: Core RAG & SQLite Engine", "cost": 60000 },
+      { "phase": "Phase 2: Nord UI & Marked Doc Parser", "cost": 50000 },
+      { "phase": "Phase 3: Testing & Public Release", "cost": 40000 }
+    ]
+  },
+  "public_awareness": {
+    "visibility": "public",
+    "tagline": "Your private, offline AI research partner built for RKM engineering & accounting workflows.",
+    "target_audience": "Developers, accountants, and consultants managing local document ecosystems."
+  }
+}

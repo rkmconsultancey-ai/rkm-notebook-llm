@@ -1,0 +1,5 @@
+Phase,Description,Currency,Allocated,Spent,Variance,Status
+Phase 1,Core RAG & SQLite Engine,Kshs,60000,0,60000,In Progress
+Phase 2,Nord UI & Marked Doc Parser,Kshs,50000,0,50000,Pending
+Phase 3,Testing & Public Release,Kshs,40000,0,40000,Pending
+Total,Project Total,Kshs,150000,0,150000,Active
