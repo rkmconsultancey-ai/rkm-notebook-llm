@@ -47,6 +47,10 @@
 
 ## Changelog
 
+### v1.2.0 (2026-12-13)
+- Added `POST /api/notebooks/{notebook_id}/export` endpoint to serialize grounded Q&A research sessions to Markdown (`.md`) and CSV (`.csv`).
+- Added Nord-styled **Export .MD** and **Export .CSV** header buttons that save offline reports directly into `~/my_research/`.
+
 ### v1.1.0 (2026-12-13)
 - Added built-in 100% offline `local/extractive` synthesis engine with zero extra RAM or disk footprint.
 - Added automatic fallback from cloud/Ollama models to offline extractive synthesis.

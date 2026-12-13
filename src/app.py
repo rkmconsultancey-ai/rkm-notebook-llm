@@ -229,3 +229,74 @@ def chat(req: QueryRequest):
         "answer": answer,
         "citations": list({src for _, src, _ in top_chunks}),
     }
+
+
+import csv
+from datetime import datetime
+
+RESEARCH_DIR = Path.home() / "my_research"
+RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
+
+class ExportItem(BaseModel):
+    question: str
+    answer: str
+    citations: list[str] = []
+
+class ExportRequest(BaseModel):
+    format: str = "md"
+    entries: list[ExportItem]
+
+@app.post("/api/notebooks/{notebook_id}/export")
+def export_research(notebook_id: int, req: ExportRequest):
+    if not req.entries:
+        raise HTTPException(status_code=400, detail="No Q&A entries to export yet.")
+
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT title FROM notebooks WHERE id = ?", (notebook_id,))
+    row = c.fetchone()
+    conn.close()
+
+    nb_title = row[0] if row else "RKM_Notebook"
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", nb_title.strip()).strip("_").lower() or "rkm_notebook"
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    fmt = req.format.strip().lower()
+
+    if fmt == "csv":
+        out_path = RESEARCH_DIR / f"{slug}_report_{stamp}.csv"
+        with out_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["Timestamp", "Notebook", "Question", "Answer", "Citations"])
+            for item in req.entries:
+                writer.writerow([
+                    datetime.now().isoformat(timespec="seconds"),
+                    nb_title,
+                    item.question,
+                    item.answer,
+                    "; ".join(item.citations)
+                ])
+    else:
+        out_path = RESEARCH_DIR / f"{slug}_report_{stamp}.md"
+        lines = [
+            f"# {nb_title} — Offline Research Report",
+            f"- **Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+            f"- **Entries:** {len(req.entries)}",
+            "",
+            "---",
+            ""
+        ]
+        for idx, item in enumerate(req.entries, start=1):
+            cites = ", ".join(f"`{c}`" for c in item.citations) if item.citations else "None"
+            lines.extend([
+                f"## {idx}. {item.question}",
+                "",
+                item.answer,
+                "",
+                f"**Sources:** {cites}",
+                "",
+                "---",
+                ""
+            ])
+        out_path.write_text("\n".join(lines), encoding="utf-8")
+
+    return {"status": "saved", "file_path": str(out_path)}

@@ -106,5 +106,56 @@
     }
     loadMeta();
   </script>
+
+<div id="rkm-export-bar" style="position:fixed;top:14px;right:18px;display:flex;gap:8px;z-index:40;align-items:center;">
+  <button onclick="exportSession('md')" style="background:#5e81ac;color:#eceff4;border:1px solid #81a1c1;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Export .MD</button>
+  <button onclick="exportSession('csv')" style="background:#3b4252;color:#88c0d0;border:1px solid #4c566a;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Export .CSV</button>
+</div>
+<script>
+window._rkmHistory = window._rkmHistory || [];
+(function(){
+  const origFetch = window.fetch;
+  let lastQuestion = "";
+  window.fetch = async function(url, opts){
+    if (typeof url === "string" && url.includes("/api/chat") && opts && opts.body) {
+      try { lastQuestion = JSON.parse(opts.body).question || ""; } catch(e) {}
+    }
+    const res = await origFetch.apply(this, arguments);
+    if (typeof url === "string" && url.includes("/api/chat")) {
+      try {
+        const clone = res.clone();
+        const data = await clone.json();
+        if (lastQuestion && data && data.answer) {
+          window._rkmHistory.push({
+            question: lastQuestion,
+            answer: data.answer,
+            citations: data.citations || []
+          });
+        }
+      } catch(e) {}
+    }
+    return res;
+  };
+})();
+
+async function exportSession(fmt){
+  if (!window._rkmHistory.length) {
+    alert("Ask at least one question first before exporting!");
+    return;
+  }
+  const res = await fetch("/api/notebooks/1/export", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({format: fmt, entries: window._rkmHistory})
+  });
+  const data = await res.json();
+  if (res.ok) {
+    alert("Saved offline research report to:\n" + data.file_path);
+  } else {
+    alert("Export failed: " + (data.detail || "Unknown error"));
+  }
+}
+</script>
+
 </body>
 </html>
